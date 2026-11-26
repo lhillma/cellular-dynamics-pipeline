@@ -13,6 +13,12 @@ def load_dir_eliane(pdir) -> BaseDataSet:
     return ds
 
 
+def load_dir_anne_marie(pdir) -> BaseDataSet:
+    ds = ImageDataset.from_directory(pdir)
+
+    return ds
+
+
 def load_dir_juergen(pdir) -> BaseDataSet:
 
     filenames = [
@@ -49,15 +55,16 @@ if __name__ == "__main__":
 
     dataset_config = toml.load(args.dataset_config)
 
-    provider = dataset_config["experimental-parameters"]["provider"]
+    provider = dataset_config["experimental-parameters"]["provider"].lower()
+    load_functions = {
+        "eliane": load_dir_eliane,
+        "anne marie": load_dir_anne_marie,
+        "juergen": load_dir_juergen,
+    }
 
-    if provider.lower() == "eliane":
-        x = load_dir_eliane(args.indir)
-
-    elif provider.lower() == "juergen":
-        x = load_dir_juergen(args.indir)
-
-    else:
+    if provider not in load_functions:
         raise RuntimeError(f"Data provider '{provider}' unknown.")
+
+    x = load_functions[provider](args.indir)
 
     x.to_pickle(args.outfile)

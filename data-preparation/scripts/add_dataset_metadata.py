@@ -29,6 +29,9 @@ def get_dataset_metadata(dataset_name: str, provider_name: str) -> tuple[str, st
     if provider_name.lower() == "juergen":
         return "MCF-10A", "control"
 
+    if provider_name.lower() == "anne marie":
+        return "MDA-436", "control"
+
     raise ValueError(f"Unknown provider {provider_name}")
 
 

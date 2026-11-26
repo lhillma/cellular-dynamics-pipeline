@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 from argparse import ArgumentParser
 from itertools import product
@@ -181,9 +182,11 @@ def phase_spaces(df_file: str, parent_dir_out: str):
     big_dataframe: pl.DataFrame = pl.read_ipc(df_file, memory_map=False)
 
     # get a list of all lag times
+    # match only raw D2min columns (e.g. not D2min_normalized_*)
     all_lag_times = [
-        lt.removesuffix("_minutes").removeprefix("D2min_")
-        for lt in [c for c in big_dataframe.columns if "D2min_" in c]
+        m.group(1)
+        for c in big_dataframe.columns
+        if (m := re.fullmatch(r"D2min_(\d+)_minutes", c)) is not None
     ]
 
     all_motility_measures = ["D2min", "cage_relative_squared_displacement_mum_squared"]

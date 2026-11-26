@@ -12,6 +12,7 @@ OUTPUT_DIR=/home/20235660/nextflow/nextflow-reports/${SLURM_JOB_ID}/
 mkdir -p $OUTPUT_DIR  # Create the output directory if it doesn't exist
 
 # Load Nextflow module
+module load Umbrella/2024
 module load Java
 module load libglvnd
 module load CUDA/12.8
